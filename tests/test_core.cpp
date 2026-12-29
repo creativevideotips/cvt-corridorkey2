@@ -200,7 +200,7 @@ static void unitTests() {
     CHECK(ck2::jsonField(line, "t") == "1.5");
     CHECK(ck2::jsonField(R"({"message": "a \"b\"", "event": "error"})", "message") == "a \"b\"");
 
-    // EXR round trip: DWAB 45 is lossy for colour (small error), exact for alpha.
+    // EXR round trip: DWAA 45 is lossy for colour (small error), exact for alpha.
     const int w = 96, h = 64;
     std::vector<float> px(static_cast<size_t>(w) * h * 4);
     for (int y = 0; y < h; ++y)

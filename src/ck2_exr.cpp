@@ -25,7 +25,7 @@
 namespace ck2 {
 
 namespace {
-// OpenEXR decodes and encodes DWAB blocks on its own thread pool, but only
+// OpenEXR decodes and encodes DWAA blocks on its own thread pool, but only
 // once it is given threads (it has none by default): a 4K frame reads in about
 // 14 ms instead of 84.
 void useThreads() {
@@ -53,7 +53,7 @@ bool writeExr(const std::string& path, const float* rgba, int width, int height,
                 }
         }
         Imf::Header header(width, height);
-        header.compression() = Imf::DWAB_COMPRESSION;
+        header.compression() = Imf::DWAA_COMPRESSION;
         header.dwaCompressionLevel() = kDwaLevel;
         Imf::FrameBuffer fb;
         const char* names[] = {"R", "G", "B", "A"};

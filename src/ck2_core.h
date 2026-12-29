@@ -19,9 +19,9 @@
 
 namespace ck2 {
 
-constexpr const char* kVersion = "1.06";
+constexpr const char* kVersion = "1.07";
 constexpr int kVersionMajor = 1;        // OFX major stays 1 so saved comps keep the node
-constexpr int kVersionMinor = 106;      // 0.30 -> 30, 1.00 -> 100, 1.06 -> 106
+constexpr int kVersionMinor = 107;      // 0.30 -> 30, 1.00 -> 100, 1.06 -> 106
 
 enum class Output { Premultiplied = 0, MatteOnly = 1, Foreground = 2, SourceWithMatte = 3 };
 
@@ -442,7 +442,7 @@ inline uint32_t settingsHash(InputSpace input, int window, int precision,
     // order (1.02-1.05 used + 10, + 100, + 1100) are never read for another space.
     const int in = static_cast<int>(input);
     const int key = in <= 1 ? in + 10 : in == 2 ? 1012 : in + 200;
-    for (int v : {key, window, precision, 2 /* cache format: DWAB */,
+    for (int v : {key, window, precision, 2 /* cache format: DWAA, DWAB up to 1.06; both read back */,
                   static_cast<int>(hintFrom), hf, hs}) {
         h ^= static_cast<uint32_t>(v);
         h *= 16777619u;

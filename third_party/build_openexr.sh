@@ -4,7 +4,7 @@
 # From Creative Video Tips (CVT)  |  https://creativevideotips.com
 # Licence of this script: CC BY-NC-SA 4.0 with the CorridorKey additional terms.
 #
-# The plugin reads and writes DWAB-compressed EXRs, so it links OpenEXR
+# The plugin reads and writes DWAA-compressed EXRs, so it links OpenEXR
 # (BSD-3-Clause) and Imath (BSD-3-Clause) into itself: a plugin can't rely on
 # Homebrew's copies on other Macs. Downloads pinned release archives, checks
 # their SHA-256, builds arm64 static libraries into build/deps/install.

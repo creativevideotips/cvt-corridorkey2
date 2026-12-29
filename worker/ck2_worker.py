@@ -12,7 +12,7 @@
 #      frames, optional hint frames, and where the results go.
 #   2. Loads CorridorKey 2.0 from its own model folder (unedited) on the
 #      Apple GPU, choosing the window size and precision for this Mac.
-#   3. Writes one RGBA EXR per frame to the cache (half float, DWAB 45):
+#   3. Writes one RGBA EXR per frame to the cache (half float, DWAA 45):
 #      RGB = the keyed foreground in scene-linear light (no despill),
 #      A = the matte.
 #   4. Reports progress as JSON lines on stdout (CorridorKey's own messages
@@ -37,7 +37,7 @@ from pathlib import Path
 
 os.environ.setdefault("OPENCV_IO_ENABLE_OPENEXR", "1")   # before any cv2 import
 
-VERSION = "1.06"
+VERSION = "1.07"
 WINDOWS = (80, 40, 24, 16, 8, 4, 2, 1)
 
 # Peak memory on the Apple GPU, measured 2026-11-13 on M1/M2/M5 Max at HD
@@ -253,12 +253,12 @@ def run(job: dict, plan: dict, frames: list[str]) -> None:
 
     # CorridorKey hands each finished frame to its EXR writers, one for the
     # alpha and one for the foreground. Catch both and write one RGBA cache
-    # file per frame straight away: half float, DWAB level 45 (lossy for RGB,
+    # file per frame straight away: half float, DWAA level 45 (lossy for RGB,
     # lossless for the matte), like every EXR CorridorKey 2 for Resolve makes.
     from concurrent.futures import ThreadPoolExecutor
-    # Written with the OpenEXR package: OpenCV's DWAB files have no channels.
+    # Written with the OpenEXR package: OpenCV's DWAA files have no channels.
     import OpenEXR
-    header = {"compression": OpenEXR.DWAB_COMPRESSION, "type": OpenEXR.scanlineimage,
+    header = {"compression": OpenEXR.DWAA_COMPRESSION, "type": OpenEXR.scanlineimage,
               "dwaCompressionLevel": 45.0}
     pending: dict[int, dict] = {}
     pool = ThreadPoolExecutor(max_workers=3)

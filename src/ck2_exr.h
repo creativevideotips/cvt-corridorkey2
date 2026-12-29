@@ -4,9 +4,9 @@
 // From Creative Video Tips (CVT)  |  https://creativevideotips.com
 // Licence: CC BY-NC-SA 4.0 with the CorridorKey additional terms (see LICENSE).
 //
-// Every EXR the plugin and its worker exchange is half float, DWAB
+// Every EXR the plugin and its worker exchange is half float, DWAA
 // compression at level 45 (Chadwick's standard): the frames handed to the
-// worker and the stored results. DWAB is lossy for R, G, B and lossless for
+// worker and the stored results. DWAA is lossy for R, G, B and lossless for
 // A, so the matte keeps every value.
 // ---------------------------------------------------------------------------
 #pragma once
@@ -25,7 +25,7 @@ struct ImageRGBA {
     std::vector<float> pixels;          // width * height * 4
 };
 
-// Writes R,G,B (and A when `withAlpha`) as half float, DWAB level 45.
+// Writes R,G,B (and A when `withAlpha`) as half float, DWAA level 45.
 // `rgba` is interleaved RGBA float with `rowStride` floats between rows, top
 // row first (negative stride for bottom-up pictures). Writes to a temporary
 // name, then renames. Returns false and sets `error` on failure.

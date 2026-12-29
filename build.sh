@@ -68,8 +68,8 @@ want = np.dstack([x * 0.1, y * 0.2, 1.5 + x - y]).astype(np.float32)
 assert img.shape == (5, 7, 3) and np.abs(img - want).mean() < 0.02, "OpenCV read differs"
 # 2. The plugin reads what the worker writes (half RGBA, uncompressed).
 rgba = np.dstack([want, np.linspace(0, 1, 35).reshape(5, 7)]).astype(np.float32)
-import OpenEXR   # the worker writes the cache with it (DWAB 45)
-with OpenEXR.File({"compression": OpenEXR.DWAB_COMPRESSION, "type": OpenEXR.scanlineimage,
+import OpenEXR   # the worker writes the cache with it (DWAA 45)
+with OpenEXR.File({"compression": OpenEXR.DWAA_COMPRESSION, "type": OpenEXR.scanlineimage,
                    "dwaCompressionLevel": 45.0},
                   {c: np.ascontiguousarray(rgba[..., i].astype(np.float16)) for i, c in enumerate("RGBA")}) as f:
     f.write(f"{t}/w.exr")

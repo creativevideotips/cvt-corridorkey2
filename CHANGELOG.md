@@ -1,5 +1,8 @@
 # CorridorKey 2 for Resolve: changelog
 
+- 1.07 (2026-12-29): the EXR files are DWAA level 45 instead of DWAB level 45:
+  the same picture and about the same size, faster to write and to read back.
+  Results already made keep working; no new Process needed.
 - 1.06 (2026-11-16): new Input Is choices: Apple Log (Rec.2020), Apple Log 2
   (Apple Gamut), DJI D-Log M for the Osmo Pocket 3 and the Osmo Action 5 (fits
   to real footage by Thatcher Freeman, used with his permission) and DJI D-Log
